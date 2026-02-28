@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Restrict access removed as per user request to show home page to all users -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Unified Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">🌾 Kisan Sathi </div>
+        <div class="delivery-location" onclick="openAddressModal()"
+            style="cursor: pointer; font-size: 14px; margin-left: 15px; margin-right: 15px; display: flex; flex-direction: column; color: #fff;">
+            <span style="font-size: 11px; opacity: 0.8;">Deliver to</span>
+            <span id="headerDeliveryLoc" style="font-weight: 600; font-size: 13px;">Select Location <span
+                    style="font-size: 10px;">▼</span></span>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchBar" placeholder="Search Products...">
+        </div>
+        <div id="google_translate_element" class="lang-selector"></div>
+        <button id="menuBtn">☰</button>
+        <nav id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#support">Support</a>
+            <a href="#contact">Contact</a>
+            <a href="login.html" class="login-nav-link" id="loginBtn">👤 Login</a>
+            <a href="register.html" class="register-nav-link" id="registerBtn">📝 Register</a>
+            <a href="#" onclick="logoutUser()" class="login-nav-link" id="logoutBtn" style="display: none;">🚪
+                Logout</a>
+            <a href="#" onclick="openCartView(event)" class="cart-nav-link">🛒 Cart <span id="cartCountBadge"
+                    class="badge">0</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-slider">
+            <div class="slide active slide-bg-1">
+                <div class="slide-content">
+                    <h2 class="animate-zoom">High Quality Seeds</h2>
+                    <p class="animate-slide-up">Boost your yield with our premium selection.</p>
+                </div>
+            </div>
+            <div class="slide slide-bg-2">
+                <div class="slide-content">
+                    <h2 class="animate-zoom">Best Fertilizers</h2>
+                    <p class="animate-slide-up">Nutrients your crops need to thrive.</p>
+                </div>
+            </div>
+            <div class="slide slide-bg-3">
+                <div class="slide-content">
+                    <h2 class="animate-zoom">Modern Equipment</h2>
+                    <p class="animate-slide-up">Efficient tools for modern farming.</p>
+                </div>
+            </div>
+            <div class="slide slide-bg-4">
+                <div class="slide-content">
+                    <h2 class="animate-zoom">Farmer Portals & Schemes</h2>
+                    <p class="animate-slide-up">Connect with vital government resources instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animated Portal Section -->
+        <section id="portals" class="section">
+            <h2 class="section-title fade-in-section">Important Portals</h2>
+            <div class="portal-grid">
+                <a href="#" class="portal-card fade-in-section">
+                    <div class="portal-icon">🏛️</div>
+                    <h3>Kisan Suvidha</h3>
+                    <p>Access agricultural information instantly.</p>
+                </a>
+                <a href="#" class="portal-card fade-in-section" style="transition-delay: 0.1s;">
+                    <div class="portal-icon">🚜</div>
+                    <h3>e-NAM</h3>
+                    <p>National Agriculture Market portal.</p>
+                </a>
+                <a href="#" class="portal-card fade-in-section" style="transition-delay: 0.2s;">
+                    <div class="portal-icon">📈</div>
+                    <h3>Soil Health Card</h3>
+                    <p>Check soil nutrient status.</p>
+                </a>
+                <a href="#" class="portal-card fade-in-section" style="transition-delay: 0.3s;">
+                    <div class="portal-icon">🌤️</div>
+                    <h3>Crop Insurance</h3>
+                    <p>PMFBY secure your crops.</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="products" class="section">
+            <h2 class="section-title">Our Products</h2>
+            <div class="category-filters" id="categoryFilters">
+                <button class="filter-btn active" onclick="filterCategory('All', this)">All Products</button>
+                <button class="filter-btn" onclick="filterCategory('Seeds', this)">Seeds</button>
+                <button class="filter-btn" onclick="filterCategory('Fertilizers', this)">Fertilizers</button>
+            </div>
+            <div class="sub-category-filters" id="subCategoryFilters"></div>
+            <div class="products" id="productList">
+                <!-- Products will be injected dynamically by script.js -->
+            </div>
+        </section>
+
+        <section id="support" class="section info-section-wrapper">
+            <h2 class="section-title">Farmer Support</h2>
+            <div class="info-section">
+                <div class="info-card">
+                    <h3>Together for Farmers</h3>
+                    <p>Providing quality products at the right time to increase productivity.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Holistic Development</h3>
+                    <p>Improving farmer income and rural development.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <h2 class="section-title">Contact Us</h2>
+            <form class="contact-form" onsubmit="submitForm(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="4" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+
+        <!-- Product Details Page (Flipkart Style Modal) -->
+        <div id="pdpOverlay" class="full-modal hidden">
+            <div class="modal-header">
+                <button class="back-btn" onclick="closePDP()">← Back</button>
+                <h2>Product Details</h2>
+            </div>
+            <div class="modal-body" id="pdpBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+
+        <!-- Cart Page (Flipkart Style Modal) -->
+        <div id="cartOverlay" class="full-modal hidden">
+            <div class="modal-header">
+                <button class="back-btn" onclick="closeCart()">← Back</button>
+                <h2>My Cart</h2>
+            </div>
+            <div class="modal-body cart-layout" id="cartBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+
+        <!-- Address Page (Flipkart Style Modal) -->
+        <div id="addressOverlay" class="full-modal hidden" style="z-index: 3000;">
+            <div class="modal-header">
+                <button class="back-btn" onclick="closeAddressModal()">← Back</button>
+                <h2>Add / Edit Address</h2>
+            </div>
+            <div class="modal-body address-layout" style="max-width:500px; margin:0 auto; padding:20px;">
+                <button type="button" onclick="getCurrentLocation()"
+                    style="background:#2874f0; color:var(--white); border:none; padding:12px; width:100%; border-radius:2px; cursor:pointer; font-weight:600; font-size:15px; margin-bottom:15px; display:flex; gap:10px; align-items:center; justify-content:center;">
+                    <span>📍</span> Use my current location
+                </button>
+                <div id="locationStatus"
+                    style="font-size:13px; color:#26a541; margin-bottom:15px; text-align:center; font-weight:600;">
+                </div>
+
+                <form id="addressForm" onsubmit="saveAddress(event)">
+                    <div style="display:flex; gap:10px; margin-bottom:15px;">
+                        <input type="text" id="addName" placeholder="Name" required
+                            style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:2px; font-size:14px;">
+                        <input type="text" id="addPhone" placeholder="10-digit mobile number" required
+                            pattern="[0-9]{10}"
+                            style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:2px; font-size:14px;">
+                    </div>
+                    <div style="display:flex; gap:10px; margin-bottom:15px;">
+                        <input type="text" id="addPincode" placeholder="Pincode" required
+                            style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:2px; font-size:14px;">
+                        <input type="text" id="addLocality" placeholder="Locality" required
+                            style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:2px; font-size:14px;">
+                    </div>
+                    <textarea id="addFullAddress" placeholder="Address (Area and Street)" rows="3" required
+                        style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #e0e0e0; border-radius:2px; font-size:14px; font-family:inherit;"></textarea>
+                    <div style="display:flex; gap:10px; margin-bottom:15px;">
+                        <input type="text" id="addCity" placeholder="City/District/Town" required
+                            style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:2px; font-size:14px;">
+                        <input type="text" id="addState" placeholder="State" required
+                            style="width:100%; padding:12px; border:1px solid #e0e0e0; border-radius:2px; font-size:14px;">
+                    </div>
+                    <button type="submit"
+                        style="background:#fb641b; color:var(--white); border:none; padding:14px; width:100%; border-radius:2px; cursor:pointer; font-weight:bold; font-size:16px;">Save
+                        and Deliver Here</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Farmer Unified Portal | All Rights Reserved</p>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Welcome Animation Overlay -->
+    <div id="welcomeOverlay" class="welcome-overlay hidden">
+        <div class="welcome-content">
+            <h1 class="welcome-text">Welcome <span>Kisan Sathi</span></h1>
+            <div class="welcome-icon">🌾</div>
+        </div>
+    </div>
+
+    <!-- Chatbot UI -->
+    <div id="chatbot-icon" onclick="toggleChatbot()">
+        <span class="bot-icon">🌾</span>
+    </div>
+
+    <div id="chatbot-window" class="hidden">
+        <div class="chat-header">
+            <div class="bot-info">
+                <span class="bot-avatar">🌾</span>
+                <div>
+                    <h3 style="margin:0; font-size:16px;">Kisan Sathi AI</h3>
+                    <span style="font-size:11px; opacity:0.8; font-weight:normal;">Smart Farming Assistant</span>
+                </div>
+            </div>
+            <button class="close-chat" onclick="toggleChatbot()">✖</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot-msg">
+                <p>Namaste 🌾 Deepak ji! Ye recommendation weather aur general data par based hai.</p>
+                <p>Aap kaunsi fasal ke liye beej dhundh rahe hain? Main season aur mitti ke hisaab se best option
+                    suggest kar sakta hoon.</p>
+            </div>
+        </div>
+        <div class="chat-quick-replies" id="quickReplies">
+            <button onclick="handleQuickReply('Best seeds for this season')">🌱 Best seeds for this season</button>
+            <button onclick="handleQuickReply('Weather update')">🌦 Weather update</button>
+            <button onclick="handleQuickReply('Fertilizer help')">🧪 Fertilizer help</button>
+            <button onclick="handleQuickReply('Pest problem')">🐛 Pest problem</button>
+            <button onclick="handleQuickReply('Govt Schemes')">💰 Govt Schemes</button>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Please type your question here..."
+                onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendChatMessage()">➤</button>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,as,bn,brx,doi,gu,hi,kn,ks,gom,mai,ml,mni,mr,ne,or,pa,sa,sat,sd,ta,te,ur',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

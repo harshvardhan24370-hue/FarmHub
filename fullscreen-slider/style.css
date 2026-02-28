@@ -1,0 +1,183 @@
+/* CSS Base Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    /* Disable normal scrolling completely */
+    overflow: hidden;
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.slider-container {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    /* Optional: can be used for translateY approach instead of absolute positioning */
+}
+
+/* Individual Slides */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    /* Animation base */
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    visibility: hidden;
+}
+
+/* Slide states */
+.slide.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+.slide.prev {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: visible;
+}
+
+/* Vibrant gradients for each slide */
+.slide:nth-child(1) {
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+}
+
+.slide:nth-child(2) {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.slide:nth-child(3) {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+.slide:nth-child(4) {
+    background: linear-gradient(135deg, #8E2DE2, #4A00E0);
+}
+
+/* Content styling */
+.content {
+    padding: 2rem;
+    max-width: 800px;
+
+    /* Inner content animation */
+    transform: translateY(50px);
+    opacity: 0;
+    transition: transform 0.8s ease-out 0.3s, opacity 0.8s ease-out 0.3s;
+}
+
+.slide.active .content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* Buttons */
+.action-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    background: #ffffff;
+    color: #333333;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.action-btn.outline {
+    background: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+}
+
+.action-btn.outline:hover {
+    background: #ffffff;
+    color: #4A00E0;
+}
+
+/* Navigation Dots */
+.nav-dots {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.2);
+}
+
+.dot.active {
+    background: #ffffff;
+    transform: scale(1.5);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    p {
+        font-size: 1.1rem;
+    }
+
+    .nav-dots {
+        /* Move dots to bottom for mobile */
+        right: 50%;
+        top: auto;
+        bottom: 20px;
+        transform: translateX(50%);
+        flex-direction: row;
+    }
+}

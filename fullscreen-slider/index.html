@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Screen Multi-Section Layout</title>
+    <meta name="description" content="A beautiful full-page multi-section website layout with smooth animations.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Load a modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="slider-container">
+        <!-- Section 1 -->
+        <section class="slide active">
+            <div class="content">
+                <h1>Welcome to FarmHUB</h1>
+                <p>Scroll down or use arrow keys to navigate</p>
+                <div class="action-btn">Discover More</div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="slide">
+            <div class="content">
+                <h1>Fresh Produce</h1>
+                <p>Connecting you directly with local farmers</p>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="slide">
+            <div class="content">
+                <h1>Sustainable Practices</h1>
+                <p>Supporting Earth-friendly agriculture</p>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="slide">
+            <div class="content">
+                <h1>Join the Community</h1>
+                <p>Experience the future of farming today</p>
+                <div class="action-btn outline">Get Started</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" data-index="0" aria-label="Go to Slide 1"></div>
+        <div class="dot" data-index="1" aria-label="Go to Slide 2"></div>
+        <div class="dot" data-index="2" aria-label="Go to Slide 3"></div>
+        <div class="dot" data-index="3" aria-label="Go to Slide 4"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
